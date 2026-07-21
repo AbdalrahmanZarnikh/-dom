@@ -1,0 +1,14 @@
+# إذا كان Laravel تحت https://api.theabdev.com/dom/
+# انسخ محتوى هذا الملف إلى public/.htaccess (أضف RewriteBase بعد RewriteEngine On)
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /dom
+
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
